@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#7c3aed">
+  <title>Tạo Thiệp Online</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#">✉️ Thiệp Xinh</a>
+  <span>Tạo thiệp online · Chia sẻ bằng QR</span>
+</header>
+<main class="layout">
+  <section class="panel editor">
+    <div class="intro">
+      <p class="eyebrow">MAKE SOMEONE SMILE</p>
+      <h1>Tạo tấm thiệp của riêng bạn</h1>
+      <p>Viết lời chúc, chọn phong cách và xuất bản thành một đường link có mã QR.</p>
+    </div>
+    <form id="cardForm">
+      <h2>1. Thông tin thiệp</h2>
+      <label>Tiêu đề thiệp <input id="title" required maxlength="90" placeholder="Ví dụ: Chúc mừng sinh nhật!"></label>
+      <div class="two">
+        <label>Người nhận <input id="recipient" maxlength="70" placeholder="Tên người nhận"></label>
+        <label>Người gửi <input id="sender" maxlength="70" placeholder="Tên của bạn"></label>
+      </div>
+      <label>Lời chúc
+        <textarea id="message" required rows="5" maxlength="1800" placeholder="Viết những lời chúc thật chân thành..."></textarea>
+      </label>
+      <label>Ngày đặc biệt <input id="eventDate" type="date"></label>
+
+      <h2>2. Chọn chủ đề</h2>
+      <div class="theme-grid" id="themeGrid">
+        <label class="theme-option"><input type="radio" name="theme" value="birthday" checked><span>🎂<b>Sinh nhật</b><small>Rực rỡ, vui tươi</small></span></label>
+        <label class="theme-option"><input type="radio" name="theme" value="october"><span>🌷<b>20/10</b><small>Dịu dàng, nữ tính</small></span></label>
+        <label class="theme-option"><input type="radio" name="theme" value="teacher"><span>📚<b>20/11</b><small>Tri ân thầy cô</small></span></label>
+        <label class="theme-option"><input type="radio" name="theme" value="march"><span>🌸<b>8/3</b><small>Thanh lịch, ấm áp</small></span></label>
+        <label class="theme-option"><input type="radio" name="theme" value="men"><span>💙<b>19/11</b><small>Hiện đại, mạnh mẽ</small></span></label>
+        <label class="theme-option"><input type="radio" name="theme" value="christmas"><span>🎄<b>Giáng sinh</b><small>Ấm áp, an lành</small></span></label>
+        <label class="theme-option"><input type="radio" name="theme" value="valentine"><span>💗<b>Valentine</b><small>Ngọt ngào, lãng mạn</small></span></label>
+        <label class="theme-option"><input type="radio" name="theme" value="tet"><span>🧧<b>Tết</b><small>May mắn, tươi vui</small></span></label>
+      </div>
+      <label>Hoặc chọn màu nền
+        <select id="customTheme">
+          <option value="">Dùng màu theo chủ đề</option>
+          <option value="lavender">Tím lavender</option>
+          <option value="ocean">Xanh đại dương</option>
+          <option value="sunset">Cam hoàng hôn</option>
+        </select>
+      </label>
+      <div class="actions">
+        <button type="button" class="btn secondary" id="previewBtn">Xem trước</button>
+        <button type="submit" class="btn primary" id="publishBtn">✨ Xuất bản thiệp</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="right-column">
+    <div class="panel preview-panel">
+      <div class="section-head"><div><p class="eyebrow">LIVE PREVIEW</p><h2>Thiệp của bạn</h2></div><span class="live-dot">● Trực tiếp</span></div>
+      <article id="previewCard" class="greeting-card birthday">
+        <div class="card-decor">✦　✧　✦</div>
+        <div class="card-emoji" id="previewEmoji">🎂</div>
+        <p class="card-kicker">A SPECIAL GREETING FOR YOU</p>
+        <h2 id="previewTitle">Chúc mừng sinh nhật!</h2>
+        <p class="to-line" id="previewTo">Thân gửi bạn</p>
+        <div class="ornament">❦</div>
+        <p class="card-message" id="previewMessage">Chúc bạn luôn vui vẻ, mạnh khỏe và gặp thật nhiều điều tuyệt vời trong cuộc sống!</p>
+        <p class="card-date" id="previewDate"></p>
+        <p class="from-line" id="previewFrom">Thân mến, Người gửi</p>
+        <div class="card-decor bottom">✧　✦　✧</div>
+      </article>
+      <p class="hint">Bản xem trước sẽ thay đổi khi bạn chỉnh sửa nội dung.</p>
+    </div>
+
+    <div class="panel github-panel">
+      <p class="eyebrow">GITHUB PAGES</p><h2>Kết nối Repository</h2>
+      <p class="muted">Thông tin Repository do quản trị viên cấu hình trong Cloudflare Worker. Người tạo thiệp không cần nhập token.</p>
+      <label>Địa chỉ dịch vụ xuất bản<input id="workerUrl" placeholder="https://ten-worker.ten-tai-khoan.workers.dev" /></label>
+      <p class="security-note">🔒 Người tạo thiệp không cần GitHub Token. Website gửi yêu cầu tới máy chủ trung gian; thông tin xác thực GitHub được giữ kín ở phía máy chủ.</p>
+      <div id="status" class="status" role="status">Chưa xuất bản thiệp.</div>
+      <div id="result" class="result hidden">
+        <h3>🎉 Thiệp đã được gửi lên GitHub</h3>
+        <p>Đường dẫn thiệp:</p><a id="cardLink" target="_blank" rel="noopener"></a>
+        <div class="qr-wrap"><div id="qrcode"></div></div>
+        <button class="btn secondary" id="downloadQr" type="button">Tải mã QR PNG</button>
+        <p class="hint">Nếu vừa bật GitHub Pages, có thể cần vài phút để đường dẫn hoạt động.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>Được tạo bằng HTML, CSS và JavaScript · Lưu trữ trên GitHub Pages</footer>
+</body>
+</html>
